@@ -1,0 +1,41 @@
+id = "ashmitw/airplay"
+name = "AirPlay"
+version = "0.4.0"
+author = "ashmitw"
+license = "MIT"
+icon = "brand-apple"
+description = "Receive AirPlay with personal and single-session guest modes."
+plugin_api = 47
+tags = ["bar", "panel", "service", "video", "audio", "network"]
+dependencies = ["uxplay", "python3", "stdbuf"]
+
+[[service]]
+id = "receiver"
+entry = "service.luau"
+
+[[widget]]
+id = "status"
+entry = "widget.luau"
+
+[[panel]]
+id = "AirPlay"
+entry = "menu.luau"
+width = 360
+height = 250
+placement = "attached"
+position = "auto"
+
+[[setting]]
+key = "receiver_name"
+type = "string"
+label_key = "settings.receiver_name.label"
+description_key = "settings.receiver_name.description"
+default = "AirPlay"
+
+[[setting]]
+key = "allowed_devices"
+type = "string_list"
+secret = true
+label_key = "settings.allowed_devices.label"
+description_key = "settings.allowed_devices.description"
+default = []
